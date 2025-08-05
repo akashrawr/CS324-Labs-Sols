@@ -10,18 +10,18 @@
  */
 package CS324.business_layer;
 import CS324.data_access_layer.DAcustomer;
-import CS324.data_access_layer.*;
+import java.util.List;
 
 public class BLcustomer{
 	private String cusId;
 	private String fName;
-    private String lName;
+	private String lName;
 
-    private DAcustomer cusData;
+	private DAcustomer cusData;
 
-    public BLcustomer(){
-    	cusData = new DAcustomer();
-    }
+	public BLcustomer(){
+		cusData = new DAcustomer();
+	}
 
 	public String getCusId() {
 		return cusId;
@@ -45,9 +45,13 @@ public class BLcustomer{
 	public void add() throws Exception{
 		cusData.add(this);
 	}
-        public void delete() throws Exception{
+	public void delete() throws Exception{
 		cusData.delete(this);
 	}
-
-
+	public void update() throws Exception {
+		cusData.update(this);
+	}
+	public List<BLcustomer> getAllCustomers() throws Exception {
+	    return cusData.getAllCustomers();
+	}
 }
